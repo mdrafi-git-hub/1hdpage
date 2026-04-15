@@ -1,0 +1,8 @@
+/* ✅ index.css — Tailwind v4 way */
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body:    "DM Sans", sans-serif;
+}
+
