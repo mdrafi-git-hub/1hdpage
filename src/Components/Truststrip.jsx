@@ -1,7 +1,3 @@
-// src/Components/TrustStrip.jsx
-// ✅ 100% inline styles — works regardless of Tailwind config
-// ✅ Matches design: headline + logo pills + star rating
-
 const LOGOS = ['TechCorp', 'BuildX', 'LaunchPad', 'DevHive', 'Scalify']
 
 function LogoPill({ name }) {

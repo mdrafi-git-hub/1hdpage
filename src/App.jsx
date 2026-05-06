@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 import TrustStrip from './Components/Truststrip'
 import { HeroSection } from './Components/HeroSection'
@@ -11,8 +11,18 @@ import FAQSection from './Components/FAQSection'
 import LimitedAvailability from './Components/LimitedAvailability'
 import ReadyToStart from './Components/ReadyToStart'
 import Navbar from './Components/Navbar'
+import { LeadModal } from './Components/LeadModal'
 
 const App = () => {
+  const [isAutoModalOpen, setIsAutoModalOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsAutoModalOpen(true);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
    <div>
     <Navbar />
@@ -27,6 +37,7 @@ const App = () => {
     <LimitedAvailability />
     <ReadyToStart />
     
+    <LeadModal isOpen={isAutoModalOpen} onClose={() => setIsAutoModalOpen(false)} />
    </div>
   )
 }

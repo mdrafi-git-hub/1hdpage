@@ -1,0 +1,168 @@
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaUser, FaEnvelope, FaPhone, FaCommentAlt, FaRocket, FaTimes } from "react-icons/fa";
+
+export const LeadModal = ({ isOpen, onClose }) => {
+  const [budget, setBudget] = useState("Under ₹50K");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      onClose();
+      alert('Request submitted successfully!');
+    }, 1500);
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4 md:p-6"
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.9, opacity: 0, y: 20 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="bg-white w-full h-full sm:h-auto sm:max-w-lg sm:rounded-3xl shadow-2xl overflow-hidden relative border-slate-100 flex flex-col justify-center sm:block"
+          >
+            {/* Close Button / Exit */}
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-400 hover:text-slate-600 transition-all bg-slate-100 hover:bg-slate-200 rounded-full p-2.5 z-20 shadow-sm active:scale-95"
+              aria-label="Close"
+            >
+              <FaTimes className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+
+            {/* Form decorative accent */}
+            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-600 to-indigo-600" />            <div className="p-4 sm:p-8">
+              <div className="text-center mb-4 sm:mb-8 mt-1 sm:mt-0">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Free Consultation</h3>
+                <p className="text-slate-500 text-xs sm:text-sm">Fill in the details below to get started</p>
+              </div>
+ 
+              <form className="space-y-3 sm:space-y-5" onSubmit={handleSubmit}>
+                {/* Name Field */}
+                <div className="relative">
+                  <label className="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">Your Name</label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                      <FaUser className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </div>
+                    <input 
+                      type="text" 
+                      required 
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
+                      placeholder="Rahul Sharma" 
+                    />
+                  </div>
+                </div>
+ 
+                {/* Email & Phone Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
+                  <div className="relative">
+                    <label className="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">Email</label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <FaEnvelope className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      </div>
+                      <input 
+                        type="email" 
+                        required 
+                        className="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
+                        placeholder="rahul@work.com" 
+                      />
+                    </div>
+                  </div>
+                  <div className="relative">
+                    <label className="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">Phone</label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <FaPhone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      </div>
+                      <input 
+                        type="tel" 
+                        required 
+                        className="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
+                        placeholder="+91 98765 43210" 
+                      />
+                    </div>
+                  </div>
+                </div>
+ 
+                {/* Requirement Field */}
+                <div className="relative">
+                  <label className="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">Project Details</label>
+                  <div className="relative">
+                    <div className="absolute top-3 left-0 pl-4 flex items-start pointer-events-none text-slate-400">
+                      <FaCommentAlt className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </div>
+                    <textarea 
+                      required 
+                      rows="1" 
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all resize-none text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
+                      placeholder="Briefly describe your requirements..."
+                    ></textarea>
+                  </div>
+                </div>
+ 
+                {/* Budget Selection - Improved grid for tiny screens */}
+                <div>
+                  <label className="block text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ml-1">Budget Range</label>
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                    {["Under ₹50K", "₹50K – ₹1L", "₹1L+"].map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setBudget(option)}
+                        className={`py-2 sm:py-3 px-1 rounded-lg sm:rounded-xl text-[9px] min-[400px]:text-xs sm:text-sm font-bold transition-all border-2 ${
+                          budget === option
+                          ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-200"
+                          : "bg-white text-slate-600 border-slate-100 hover:border-blue-200 hover:bg-slate-50"
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+ 
+                {/* Submit Button */}
+                <button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className={`w-full group relative flex justify-center items-center gap-3 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-bold text-white transition-all overflow-hidden ${
+                    isSubmitting ? "bg-slate-400" : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-xl shadow-blue-200"
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <div className="w-5 h-5 sm:w-6 sm:h-6 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
+                  ) : (
+                    <>
+                      <FaRocket className="text-sm sm:text-base group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      <span className="text-sm sm:text-base">Get Free Consultation</span>
+                    </>
+                  )}
+                  <div className="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                </button>
+ 
+                <p className="text-center text-[9px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
+                  🔒 100% Secure & Confidential
+                </p>
+              </form>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+

@@ -1,34 +1,77 @@
-
-import React from "react";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { LeadModal } from "./LeadModal";
 
 function LimitedAvailability() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
-    <section className="w-full bg-white py-14 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 flex justify-center">
-      <div className="w-full max-w-xl sm:max-w-2xl text-center bg-white rounded-2xl sm:rounded-3xl py-10 sm:py-12 md:py-14 px-5 sm:px-8 md:px-10 shadow-sm">
-        {/* Icon */}
-        <div className="text-xl sm:text-2xl mb-3 sm:mb-4">⚡</div>
+    <section className="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div className="max-w-5xl mx-auto relative z-10">
+        
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="relative bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-center shadow-2xl shadow-blue-900/5 overflow-hidden border border-slate-100"
+        >
+          {/* Subtle glowing background effect inside the card */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-100/40 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* Heading */}
-        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#8B4513] leading-tight">
-          Limited Developer <br className="hidden sm:block" /> Availability
-        </h2>
+          <div className="relative z-10 flex flex-col items-center">
+            
+            {/* Scarcity Badge */}
+            <motion.div 
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
+              transition={{ repeat: Infinity, duration: 2, repeatType: "reverse" }}
+              className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-red-50 border border-red-100 text-red-600 text-sm sm:text-base font-bold tracking-wide uppercase mb-8 shadow-sm"
+            >
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+              Only 5 Slots Remaining This Week
+            </motion.div>
 
-        {/* Badge */}
-        <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 border border-orange-300 bg-white/70 text-orange-600 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
-          <span className="w-2 h-2 bg-orange-300 rounded-full"></span>
-          Only 5 slots remaining this week
-        </div>
+            {/* Heading */}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+              Hire Top Talent Without <br className="hidden sm:block" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Missing Out</span>
+            </h2>
 
-        {/* Description */}
-        <p className="mt-4 sm:mt-5 text-gray-700 text-xs sm:text-sm md:text-base leading-relaxed">
-          Our developers get booked fast. Secure your slot before it's gone.
-        </p>
+            {/* Description */}
+            <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+              Our top-tier developers are in exceedingly high demand. Secure your dedicated engineering talent today before our roster is completely booked for the quarter.
+            </p>
 
-        {/* Button */}
-        <button className="mt-5 sm:mt-6 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all duration-200 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-semibold shadow-md">
-          Get Started Now – Free Consultation
-        </button>
+            {/* Button */}
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="group relative inline-flex items-center justify-center gap-3 bg-slate-900 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl text-lg sm:text-xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden w-full sm:w-auto mt-2"
+            >
+              <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <span className="relative z-10 flex items-center gap-2">
+                Claim Your Free Consultation
+                <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
+            </button>
+
+            {/* Footer Trust Signal */}
+            {/* <p className="mt-6 text-sm text-slate-500 font-medium flex items-center justify-center gap-2">
+              <svg className="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Takes less than 60 seconds
+            </p> */}
+
+          </div>
+        </motion.div>
       </div>
+      
+      <LeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 }

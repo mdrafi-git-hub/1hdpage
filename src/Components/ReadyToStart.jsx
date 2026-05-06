@@ -1,38 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
+import { LeadModal } from "./LeadModal";
+import { FaBolt, FaArrowRight, FaWhatsapp } from "react-icons/fa";
 
 function ReadyToStart() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
-    <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 flex justify-center">
-      <div className="w-full max-w-9xl text-center bg-[#41537d] rounded-2xl sm:rounded-3xl py-12 sm:py-14 md:py-16 px-6 sm:px-10 text-white">
+    <section className="w-full bg-slate-50 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200">
+      <div className="max-w-4xl mx-auto text-center">
         {/* Icon */}
-        <div className="text-2xl sm:text-3xl mb-4">🚀</div>
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-6">
+          <FaBolt className="w-8 h-8" />
+        </div>
 
         {/* Heading */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-          Ready to Start <br className="hidden sm:block" /> Building?
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
+          Ready to Start Building?
         </h2>
 
         {/* Subtext */}
-        <p className="mt-4 text-gray-300 text-sm sm:text-base md:text-lg">
+        <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
           Get matched with a pre-vetted developer in 1 hour. No hassle, no commitment.
         </p>
 
         {/* Buttons */}
-        <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <button className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 transition-all duration-200 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold">
-            Get Started Now
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="group w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl text-base font-semibold transition-all shadow-sm flex items-center justify-center gap-2 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Get Started Now</span>
+            <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
           </button>
 
-          <button className="w-full sm:w-auto bg-green-500 hover:bg-green-600 transition-all duration-200 px-6 py-3 rounded-xl text-sm sm:text-base font-semibold flex items-center justify-center gap-2">
-            💬 WhatsApp Us
-          </button>
+          {/* <button className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-xl text-base font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm">
+            <FaWhatsapp className="w-5 h-5" />
+            WhatsApp Us
+          </button> */}
         </div>
 
         {/* Footer */}
-        <p className="mt-8 text-xs sm:text-sm text-gray-400">
-          © 2025 1HourDeveloper · All rights reserved · Privacy Policy
+        <p className="mt-12 text-sm text-slate-400">
+          © 2026 1Hour Developer · All rights reserved
         </p>
       </div>
+
+      {/* LEAD FORM MODAL */}
+      <LeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 }
