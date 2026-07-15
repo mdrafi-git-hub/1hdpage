@@ -1,19 +1,19 @@
 import React from "react";
 
 const PROBLEMS = [
-  'Takes weeks to hire someone',
-  'Hard to find quality developers',
-  'Expensive recruiter fees',
-  'Long-term contract commitments',
-  'No guarantee of skill level',
+  'Lengthy hiring process ',
+  'High recruitment costs',
+  'Long-term commitments',
+  'Limited Technical Skills',
+  'Time-consuming interviews'
 ]
 
 const SOLUTIONS = [
-  'Developer matched in 1 hour',
-  'All developers are pre-vetted experts',
-  'Zero recruiter fees, transparent pricing',
-  'Flexible — hire as long as you need',
-  'Skill-verified with real project history',
+  'Browse & Book Instantly',
+  'Flexible Hourly Booking',
+  'Pay Only As Needed',
+  '200+ Technical Skills',
+  'Start Working Immediately'
 ]
 
 // Cross icon
@@ -43,7 +43,7 @@ function ProblemCard() {
       <div className="flex items-center gap-3 mb-6">
         <CrossIcon size={24} />
         <span className="text-lg font-bold text-red-600">
-          The Old Way
+          Traditional Hiring
         </span>
       </div>
 
@@ -68,7 +68,7 @@ function SolutionCard() {
       <div className="flex items-center gap-3 mb-6">
         <CheckIcon size={24} />
         <span className="text-lg font-bold text-green-700">
-          The 1Hour Way
+          With 1Hour Developer
         </span>
       </div>
 
@@ -96,11 +96,11 @@ export default function ProblemSolution() {
         </p>
 
         <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
-          Traditional Hiring is Broken
+          Book the Right Software Developer for Every Technical Task.
         </h2>
 
         <p className="text-center text-sm sm:text-base text-slate-500 mb-10">
-          We've fixed it. Here's how we're different.
+          Whether you need to deploy an app, fix a bug, build a new feature, or develop a website or mobile app, book an expert software developer in minutes and get your technical work done without hiring a full-time developer.
         </p>
 
         {/* Cards */}

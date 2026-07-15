@@ -15,21 +15,21 @@ function ReadyToStart() {
 
         {/* Heading */}
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
-          Ready to Start Building?
+          Skip Full-Time Hiring. Book the Right Software Developer.
         </h2>
 
         {/* Subtext */}
         <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
-          Get matched with a pre-vetted developer in 1 hour. No hassle, no commitment.
+          Choose from 3,000+ skilled software developers, book the right expert for your technical requirements, and get your work done without the commitment of full-time hiring.
         </p>
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <button 
+          <button
             onClick={() => setIsModalOpen(true)}
             className="group w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl text-base font-semibold transition-all shadow-sm flex items-center justify-center gap-2 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
           >
-            <span>Get Started Now</span>
+            <span>Book a Developer</span>
             <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
           </button>
 

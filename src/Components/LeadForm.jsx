@@ -34,23 +34,24 @@ const LeadForm = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/60 border border-blue-200 text-[10px] sm:text-xs font-bold tracking-wider uppercase mb-6 sm:mb-8 text-blue-700 shadow-sm backdrop-blur-sm">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-            Global Talent Pool
+            Start Your Project
           </div>
 
           <h2 className="text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] mb-6 tracking-tight">
-            Let's Build Something <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Extraordinary.</span>
+            Tell Us What You Need. <br className="hidden sm:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">We'll Find the Right Developer.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 mb-8 sm:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
-            Get matched with pre-vetted, elite developers in less than 24 hours. Our success team will contact you within 30 minutes to discuss your project needs.
+            Share your project requirements, and our team will help you connect with the right software developer for your needs.
           </p>
 
           <div className="space-y-4 sm:space-y-5 flex flex-col items-center lg:items-start">
             {[
-              "Top 1% of vetted Indian developers",
-              "Zero hiring or placement fees",
-              "Risk-free 1-week trial period"
+              "200+ Tech Skills",
+              "Top 1% Of On-Demand Devs",
+              "3,000+ Vetted Developers",
+              "Zero Hiring Or Placement Fees"
             ].map((text, i) => (
               <div key={i} className="flex items-center gap-3 sm:gap-4 group w-full max-w-sm sm:max-w-none justify-start">
                 <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 group-hover:scale-110 transition-transform shadow-sm">
@@ -65,11 +66,11 @@ const LeadForm = () => {
           <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center gap-6 pt-8 border-t border-slate-200 lg:justify-start">
             <div className="flex -space-x-3">
               {[1, 2, 3].map((id) => (
-                <img 
+                <img
                   key={id}
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 sm:border-4 border-white shadow-sm object-cover" 
-                  src={`https://i.pravatar.cc/100?img=${id + 10}`} 
-                  alt="User" 
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 sm:border-4 border-white shadow-sm object-cover"
+                  src={`https://i.pravatar.cc/100?img=${id + 10}`}
+                  alt="User"
                 />
               ))}
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 sm:border-4 border-white shadow-sm bg-blue-600 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
@@ -107,11 +108,11 @@ const LeadForm = () => {
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                     <FaUser className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
-                  <input 
-                    type="text" 
-                    required 
-                    className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
-                    placeholder="Rahul Sharma" 
+                  <input
+                    type="text"
+                    required
+                    className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
+                    placeholder="Rahul Sharma"
                   />
                 </div>
               </div>
@@ -124,11 +125,11 @@ const LeadForm = () => {
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                       <FaEnvelope className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <input 
-                      type="email" 
-                      required 
-                      className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
-                      placeholder="rahul@work.com" 
+                    <input
+                      type="email"
+                      required
+                      className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
+                      placeholder="rahul@work.com"
                     />
                   </div>
                 </div>
@@ -138,11 +139,11 @@ const LeadForm = () => {
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                       <FaPhone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <input 
-                      type="tel" 
-                      required 
-                      className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
-                      placeholder="+91 98765 43210" 
+                    <input
+                      type="tel"
+                      required
+                      className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
+                      placeholder="+91 98765 43210"
                     />
                   </div>
                 </div>
@@ -155,10 +156,10 @@ const LeadForm = () => {
                   <div className="absolute top-4 left-0 pl-4 flex items-start pointer-events-none text-slate-400">
                     <FaCommentAlt className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
-                  <textarea 
-                    required 
-                    rows="3" 
-                    className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all resize-none text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium" 
+                  <textarea
+                    required
+                    rows="3"
+                    className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all resize-none text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
                     placeholder="Briefly describe your requirements..."
                   ></textarea>
                 </div>
@@ -173,11 +174,10 @@ const LeadForm = () => {
                       key={option}
                       type="button"
                       onClick={() => setBudget(option)}
-                      className={`py-2.5 sm:py-3 px-1 rounded-lg sm:rounded-xl text-[10px] min-[400px]:text-xs sm:text-sm font-bold transition-all border-2 ${
-                        budget === option
-                        ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-200"
-                        : "bg-white text-slate-600 border-slate-100 hover:border-blue-200 hover:bg-slate-50"
-                      } ${idx === 2 ? 'col-span-2 min-[400px]:col-span-1' : ''}`}
+                      className={`py-2.5 sm:py-3 px-1 rounded-lg sm:rounded-xl text-[10px] min-[400px]:text-xs sm:text-sm font-bold transition-all border-2 ${budget === option
+                          ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-200"
+                          : "bg-white text-slate-600 border-slate-100 hover:border-blue-200 hover:bg-slate-50"
+                        } ${idx === 2 ? 'col-span-2 min-[400px]:col-span-1' : ''}`}
                     >
                       {option}
                     </button>
@@ -186,12 +186,11 @@ const LeadForm = () => {
               </div>
 
               {/* Submit Button */}
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={isSubmitting}
-                className={`w-full group relative flex justify-center items-center gap-3 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl font-bold text-white transition-all overflow-hidden ${
-                  isSubmitting ? "bg-slate-400" : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-xl shadow-blue-200"
-                }`}
+                className={`w-full group relative flex justify-center items-center gap-3 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl font-bold text-white transition-all overflow-hidden ${isSubmitting ? "bg-slate-400" : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-xl shadow-blue-200"
+                  }`}
               >
                 {isSubmitting ? (
                   <div className="w-5 h-5 sm:w-6 sm:h-6 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -216,4 +215,4 @@ const LeadForm = () => {
 };
 
 export default LeadForm;
-
+

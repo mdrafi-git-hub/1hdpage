@@ -4,43 +4,43 @@ import { FiLink, FiAward, FiCalendar, FiZap, FiUnlock, FiHeadphones } from "reac
 
 const features = [
   {
-    title: "No Hiring Hassle",
-    desc: "We handle the heavy lifting of sourcing, vetting, and matching so you can focus entirely on building your product without the headache of recruitment.",
+    title: "Book Only When You Need",
+    desc: "Hire skilled developers based on your project requirements instead of full-time employment.",
     icon: <FiLink className="w-8 h-8" />,
     className: "md:col-span-2 md:row-span-2 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-100",
     iconColor: "text-blue-600 bg-blue-100",
   },
   {
-    title: "Pre-vetted Experts",
-    desc: "Every developer undergoes rigorous technical skill tests and strict portfolio verification to ensure quality.",
+    title: "Choose Your Preferred Developer",
+    desc: "Browse on-demand developers across multiple technologies and select the right fit.",
     icon: <FiAward className="w-8 h-8" />,
     className: "md:col-span-1 md:row-span-2 bg-white",
     iconColor: "text-emerald-600 bg-emerald-100",
   },
   {
-    title: "Flexible Hiring",
-    desc: "Hire on your own terms—choose between weekly, monthly, or per-project.",
+    title: "Flexible Booking",
+    desc: "Book developers for one hour or continue working for as long as your project requires.",
     icon: <FiCalendar className="w-8 h-8" />,
     className: "md:col-span-1 md:row-span-1 bg-white",
     iconColor: "text-orange-600 bg-orange-100",
   },
   {
-    title: "Start in 1Hour",
-    desc: "Experience the fastest developer onboarding process in the industry. Go from zero to coding in exactly 60 minutes.",
+    title: "200+ Technical Skills",
+    desc: "Access developers across web, mobile, cloud, AI, DevOps, and more.",
     icon: <FiZap className="w-8 h-8" />,
     className: "md:col-span-2 md:row-span-1 bg-slate-900 border-slate-800 text-white",
     iconColor: "text-yellow-400 bg-yellow-400/20",
   },
   {
-    title: "No Long-term Contracts",
-    desc: "Total freedom to scale your engineering team up or down anytime without massive penalties or lock-ins.",
+    title: "Pre-vetted Developers",
+    desc: "Every developer goes through our quality screening process.",
     icon: <FiUnlock className="w-8 h-8" />,
     className: "md:col-span-2 md:row-span-1 bg-white",
     iconColor: "text-purple-600 bg-purple-100",
   },
   {
-    title: "Dedicated Support",
-    desc: "Your success manager is always just a message away.",
+    title: "Direct Collaboration",
+    desc: "Work directly 1-on-1 with your developer throughout your project.",
     icon: <FiHeadphones className="w-8 h-8" />,
     className: "md:col-span-1 md:row-span-1 bg-gradient-to-br from-rose-50 to-pink-50 border-pink-100",
     iconColor: "text-pink-600 bg-pink-100",
@@ -50,7 +50,7 @@ const features = [
 export default function WhyChooseUs() {
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { 
+    visible: {
       opacity: 1,
       transition: { staggerChildren: 0.1 }
     }
@@ -64,9 +64,9 @@ export default function WhyChooseUs() {
   return (
     <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -74,15 +74,15 @@ export default function WhyChooseUs() {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <motion.h2 variants={itemVariants} className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
-            Why Companies <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Choose Us</span>
+            WHY BUSINESSES <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">CHOOSE US</span>
           </motion.h2>
           <motion.p variants={itemVariants} className="text-lg md:text-xl text-slate-600">
-            We've eliminated the friction from traditional hiring so you can focus entirely on shipping great products.
+            No recruiters. No lengthy interviews. No long-term contracts. Just experienced developers ready to help with your project.
           </motion.p>
         </motion.div>
 
         {/* Bento Grid */}
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"

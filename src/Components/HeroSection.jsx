@@ -50,60 +50,62 @@ export const HeroSection = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-400/20 blur-[100px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-10 items-center">
-        
-        {/* LEFT CONTENT */}
-        <div className="space-y-8 z-10 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-10 items-center justify-items-center lg:justify-items-stretch">
+
+        {/* LEFT / CENTER CONTENT */}
+        <div className="space-y-8 z-10 relative flex flex-col items-center lg:items-start w-full">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={textContainer}
+            className="flex flex-col items-center lg:items-start text-center lg:text-left"
           >
             <motion.div variants={textVariant} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/50 border border-blue-200 text-blue-700 text-sm font-semibold mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
               </span>
-              Available Developers for New Projects
+              Highly Skilled Developers Available Across 200+ Technical Skills
             </motion.div>
-            
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
-              <motion.span variants={textVariant} className="block">Hire a Developer</motion.span>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight text-center lg:text-left">
+              <motion.span variants={textVariant} className="block">Book On-demand Software Developer</motion.span>
               <motion.span variants={textVariant} className="block mt-2">
                 in{' '}
-                <motion.span 
+                <motion.span
                   animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
                   className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-blue-600 bg-[length:200%_auto]"
                 >
-                  1Hour
+                  Minutes
                 </motion.span>
               </motion.span>
             </h1>
           </motion.div>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="text-slate-600 text-lg sm:text-xl leading-relaxed max-w-lg"
+            className="text-slate-600 text-lg sm:text-xl leading-relaxed max-w-2xl lg:max-w-lg text-center lg:text-left"
           >
-            Hire expert developers instantly and launch your website, landing page,
-            or business idea faster than ever. No delays. No hassle.
+            Hire expert software developers in minutes, not weeks. Browse experienced
+            developers, choose the right expert, and get your website, app, code, deployment, or any technical
+            task done without the cost and commitment of hiring a full-time developer.
           </motion.p>
 
           {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full"
           >
             <button
               onClick={() => setIsModalOpen(true)}
               className="group relative inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white px-8 py-3.5 rounded-xl text-base font-semibold overflow-hidden transition-all duration-300 hover:bg-[#1D4ED8] hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:-translate-y-1 active:translate-y-0 w-full sm:w-auto"
             >
-              <span className="relative z-10">Free Consultation</span>
+              <span className="relative z-10">Get Free Consultation</span>
               <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-all duration-700 ease-out group-hover:translate-x-full" />
               <FaArrowRight className="relative z-10 transform transition-transform duration-300 group-hover:translate-x-1" />
             </button>
@@ -118,20 +120,20 @@ export const HeroSection = () => {
               <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-all duration-700 ease-out group-hover:translate-x-full" />
             </a>
 
-            
+
           </motion.div>
 
           {/* TRUST POINTS */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
-            className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-6"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-4 pt-6 w-full"
           >
             {[
-              { icon: <FaBolt className="text-yellow-500" />, text: "Start in 1Hour" },
-              { icon: <FaBriefcase className="text-blue-500" />, text: "Rapid Project Execution" },
-              { icon: <FaGlobe className="text-emerald-500" />, text: "Go Project Live" },
+              { icon: <FaBolt className="text-yellow-500" />, text: "200+ Technical Skills" },
+              { icon: <FaBriefcase className="text-blue-500" />, text: "Minimum 1 Hour Booking" },
+              { icon: <FaGlobe className="text-emerald-500" />, text: "Start Immediately" },
             ].map((point, idx) => (
               <div key={idx} className="flex items-center gap-2 text-slate-700 font-medium">
                 <div className="w-8 h-8 rounded-full bg-slate-200/50 flex items-center justify-center text-sm shadow-sm border border-slate-200">
@@ -144,11 +146,11 @@ export const HeroSection = () => {
         </div>
 
         {/* RIGHT IMAGE / UI */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="relative lg:ml-auto w-full max-w-lg mt-12 lg:mt-0"
+          className="relative w-full max-w-xl lg:max-w-lg lg:ml-auto mt-8 lg:mt-0"
         >
           {/* Main Image Container */}
           <div className="relative z-10 bg-white rounded-[2rem] shadow-2xl p-2 border border-slate-100 h-[300px] sm:h-[400px]">
@@ -169,10 +171,10 @@ export const HeroSection = () => {
                   />
                   {/* Elegant Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-                  
+
                   {/* Service Title */}
                   <div className="absolute bottom-6 left-6 right-6">
-                    <motion.div 
+                    <motion.div
                       initial={{ y: 15, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.4, duration: 0.6 }}
@@ -180,7 +182,7 @@ export const HeroSection = () => {
                     >
                       {images[currentImage].title}
                     </motion.div>
-                    <motion.div 
+                    <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ delay: 0.8, duration: 0.6 }}
@@ -194,7 +196,7 @@ export const HeroSection = () => {
           </div>
 
           {/* FLOATING CARD - SATISFACTION */}
-          <motion.div 
+          <motion.div
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             className="absolute -bottom-6 -left-2 sm:-left-8 z-20 bg-white/95 backdrop-blur-md shadow-xl rounded-2xl p-4 border border-slate-100 flex items-center gap-4"
@@ -208,7 +210,7 @@ export const HeroSection = () => {
             </div>
             <div className="overflow-hidden">
               <AnimatePresence mode="wait">
-                <motion.div 
+                <motion.div
                   key={currentImage}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -226,7 +228,7 @@ export const HeroSection = () => {
           </motion.div>
 
           {/* FLOATING CARD - SPEED */}
-          <motion.div 
+          <motion.div
             animate={{ y: [0, 12, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
             className="absolute -top-6 -right-2 sm:-right-6 z-20 bg-white/95 backdrop-blur-md shadow-xl rounded-2xl p-4 border border-slate-100 flex items-center gap-3"
