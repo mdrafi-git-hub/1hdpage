@@ -4,10 +4,15 @@ import { FaUser, FaEnvelope, FaPhone, FaCommentAlt, FaRocket, FaTimes } from "re
 
 export const LeadModal = ({ isOpen, onClose }) => {
   const [budget, setBudget] = useState("Under ₹50K");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!agreedToTerms) {
+      alert("Please agree to the Privacy Policy and Terms & Conditions.");
+      return;
+    }
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
@@ -133,6 +138,38 @@ export const LeadModal = ({ isOpen, onClose }) => {
                       </button>
                     ))}
                   </div>
+                </div>
+                {/* Terms and Privacy Policy Checkbox */}
+                <div className="flex items-start gap-2 sm:gap-2.5 my-1 text-left">
+                  <input
+                    type="checkbox"
+                    id="modal-agree-terms"
+                    required
+                    checked={agreedToTerms}
+                    onChange={(e) => setAgreedToTerms(e.target.checked)}
+                    className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0 accent-blue-600"
+                  />
+                  <label htmlFor="modal-agree-terms" className="text-[10px] sm:text-xs text-slate-600 cursor-pointer select-none leading-tight sm:leading-snug">
+                    I agree to the{" "}
+                    <a
+                      href="/privacypolicies"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 underline font-medium hover:text-blue-800"
+                    >
+                      Privacy Policy
+                    </a>{" "}
+                    and{" "}
+                    <a
+                      href="/terms-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 underline font-medium hover:text-blue-800"
+                    >
+                      Terms &amp; Conditions
+                    </a>
+                    <span className="text-red-500 font-bold ml-0.5">*</span>
+                  </label>
                 </div>
 
                 {/* Submit Button */}

@@ -4,10 +4,15 @@ import { FaUser, FaEnvelope, FaPhone, FaCommentAlt, FaRocket, FaCheckCircle } fr
 
 const LeadForm = () => {
   const [budget, setBudget] = useState("Under ₹50K");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!agreedToTerms) {
+      alert("Please agree to the Privacy Policy and Terms & Conditions.");
+      return;
+    }
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
@@ -183,6 +188,39 @@ const LeadForm = () => {
                     </button>
                   ))}
                 </div>
+              </div>
+
+              {/* Terms and Privacy Policy Checkbox */}
+              <div className="flex items-start gap-2.5 my-1 text-left">
+                <input
+                  type="checkbox"
+                  id="form-agree-terms"
+                  required
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0 accent-blue-600"
+                />
+                <label htmlFor="form-agree-terms" className="text-xs sm:text-sm text-slate-600 cursor-pointer select-none leading-snug">
+                  I agree to the{" "}
+                  <a
+                    href="/privacypolicies"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline font-medium hover:text-blue-800"
+                  >
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href="/terms-conditions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline font-medium hover:text-blue-800"
+                  >
+                    Terms &amp; Conditions
+                  </a>
+                  <span className="text-red-500 font-bold ml-0.5">*</span>
+                </label>
               </div>
 
               {/* Submit Button */}
