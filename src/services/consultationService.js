@@ -29,15 +29,15 @@ export const submitConsultation = async (formData) => {
   }
 
   try {
-    // Post to Google Apps Script Web App
-    // Note: mode: "no-cors" is required by browsers when posting across origins to Google Apps Script
+    // Note: mode: "no-cors" is required by browsers when posting across origins to Google Apps Script.
+    // Google Apps Script processes the POST request and responds with a 302 redirect to echo the output, which is standard behavior.
     await fetch(scriptUrl, {
       method: "POST",
       mode: "no-cors",
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
+        "Content-Type": "text/plain;charset=utf-8",
       },
-      body: new URLSearchParams(payload).toString(),
+      body: JSON.stringify(payload),
     });
 
     return { success: true };
