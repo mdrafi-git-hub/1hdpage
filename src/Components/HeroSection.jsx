@@ -50,7 +50,7 @@ export const HeroSection = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-400/20 blur-[100px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-10 items-center justify-items-center lg:justify-items-stretch">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-10 items-start justify-items-center lg:justify-items-stretch">
 
         {/* LEFT / CENTER CONTENT */}
         <div className="space-y-8 z-10 relative flex flex-col items-center lg:items-start w-full">
