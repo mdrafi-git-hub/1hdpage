@@ -15,7 +15,18 @@ Submitted consultations from both the `LeadForm` section and `LeadModal` popups 
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var data = JSON.parse(e.postData.contents);
+    var data = {};
+    
+    // Parse data whether sent as JSON body or form parameters
+    if (e && e.postData && e.postData.contents) {
+      try {
+        data = JSON.parse(e.postData.contents);
+      } catch (err) {
+        data = e.parameter || {};
+      }
+    } else if (e && e.parameter) {
+      data = e.parameter;
+    }
     
     // Add column headers if sheet is empty
     if (sheet.getLastRow() === 0) {

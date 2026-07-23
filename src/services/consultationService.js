@@ -2,7 +2,7 @@
  * Service to submit consultation lead data to Google Sheets
  */
 
-const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1ZRF5rIPDKlS3gf61VHdkAIelvLstrNbLMmRe8YcbsIrN4bX_MokxStbHcPV_ZrFxlw/exec";
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkXRn7DezAyJ12XcANCXGgsmke6apP0tr0iwTSLs1YH6XxB3G6QO4sCOeOhPvx-4w-4Q/exec";
 
 export const submitConsultation = async (formData) => {
   const scriptUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL || DEFAULT_SCRIPT_URL;
@@ -24,20 +24,20 @@ export const submitConsultation = async (formData) => {
       "VITE_GOOGLE_SHEETS_URL is not defined in environment variables. Consultation data logged locally:",
       payload
     );
-    // Simulate delay for smooth UI feedback when URL is pending setup
     await new Promise((resolve) => setTimeout(resolve, 800));
     return { success: true, warning: "Google Sheets URL not configured yet" };
   }
 
   try {
-    // Note: Google Apps Script Web Apps require no-cors mode due to cross-origin redirect behavior
+    // Post to Google Apps Script Web App
+    // Note: mode: "no-cors" is required by browsers when posting across origins to Google Apps Script
     await fetch(scriptUrl, {
       method: "POST",
       mode: "no-cors",
       headers: {
-        "Content-Type": "text/plain;charset=utf-8",
+        "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: JSON.stringify(payload),
+      body: new URLSearchParams(payload).toString(),
     });
 
     return { success: true };
