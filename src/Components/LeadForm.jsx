@@ -1,23 +1,49 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FaUser, FaEnvelope, FaPhone, FaCommentAlt, FaRocket, FaCheckCircle } from "react-icons/fa";
+import { submitConsultation } from "../services/consultationService";
+import { ThankYouModal } from "./ThankYouModal";
 
 const LeadForm = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [details, setDetails] = useState("");
   const [budget, setBudget] = useState("Under ₹50K");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isThankYouOpen, setIsThankYouOpen] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!agreedToTerms) {
       alert("Please agree to the Privacy Policy and Terms & Conditions.");
       return;
     }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      alert('Request submitted successfully!');
-    }, 1500);
+    const result = await submitConsultation({
+      name,
+      email,
+      phone,
+      details,
+      budget,
+    });
+    setIsSubmitting(false);
+
+    if (result.success) {
+      setSubmittedName(name);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setDetails("");
+      setBudget("Under ₹50K");
+      setAgreedToTerms(false);
+      setIsThankYouOpen(true);
+    } else {
+      alert("There was an issue submitting your request. Please try again or contact us via WhatsApp.");
+    }
   };
 
   return (
@@ -116,6 +142,8 @@ const LeadForm = () => {
                   <input
                     type="text"
                     required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
                     placeholder="Rahul Sharma"
                   />
@@ -133,6 +161,8 @@ const LeadForm = () => {
                     <input
                       type="email"
                       required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
                       placeholder="rahul@work.com"
                     />
@@ -147,6 +177,8 @@ const LeadForm = () => {
                     <input
                       type="tel"
                       required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
                       className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
                       placeholder="+91 98765 43210"
                     />
@@ -164,6 +196,8 @@ const LeadForm = () => {
                   <textarea
                     required
                     rows="3"
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
                     className="w-full pl-10 sm:pl-11 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:border-blue-500 outline-none transition-all resize-none text-sm sm:text-base text-slate-900 placeholder:text-slate-400 font-medium"
                     placeholder="Briefly describe your requirements..."
                   ></textarea>
@@ -248,6 +282,13 @@ const LeadForm = () => {
           </div>
         </motion.div>
       </div>
+
+      {/* Thank You Popup Modal */}
+      <ThankYouModal
+        isOpen={isThankYouOpen}
+        onClose={() => setIsThankYouOpen(false)}
+        userName={submittedName}
+      />
     </section>
   );
 };

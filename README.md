@@ -1,16 +1,66 @@
-# React + Vite
+# 1HourDeveloper Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the landing page for 1HourDeveloper.
 
-Currently, two official plugins are available:
+## Google Sheets Consultation Integration Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Submitted consultations from both the `LeadForm` section and `LeadModal` popups automatically stream to your Google Sheet.
 
-## React Compiler
+### Step 1: Set up Google Apps Script on your Google Sheet
+1. Open your **Google Sheet** where you want to receive consultation submissions.
+2. Click **Extensions** > **Apps Script**.
+3. Replace any existing code with the following snippet:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```javascript
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    
+    // Add column headers if sheet is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Submitted At", "Name", "Email", "Phone", "Project Details", "Budget Range"]);
+      sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#E2E8F0");
+    }
+    
+    // Append submitted consultation row
+    sheet.appendRow([
+      data.submittedAt || new Date().toLocaleString(),
+      data.name || "",
+      data.email || "",
+      data.phone || "",
+      data.details || "",
+      data.budget || ""
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({ "result": "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ "result": "error", "error": error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+```
 
-## Expanding the ESLint configuration
+4. Click **Deploy** > **New deployment**.
+5. Select type: **Web app**.
+6. Set **Execute as**: *Me*.
+7. Set **Who has access**: *Anyone*.
+8. Click **Deploy**, authorize permissions, and copy the **Web app URL**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Step 2: Configure Environment Variable
+Add the deployed Web App URL to your `.env` file (or build variables):
+
+```env
+VITE_GOOGLE_SHEETS_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+```
+
+---
+
+## Development
+
+```bash
+npm run dev
+npm run build
+```
+
